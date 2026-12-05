@@ -95,23 +95,6 @@ The following results are from the V7 software simulation's held-out test config
 
 The offline reference oracle also achieves perfect classification in this modeled dataset, but it is retained as a separate benchmark and must not be presented as a deployable runtime detector.
 
-## Project Structure
-
-```text
-Voltage_Fault_Injection_V7/
-├── voltage_fault_injection_v7.py
-├── README.md
-├── .gitignore
-├── README_V7.txt
-├── v7_run_log.txt
-└── final_project_results_v7/
-    ├── aes128_voltage_fault_dataset_v7.csv
-    ├── aes128_voltage_fault_metrics_v7.json
-    ├── v7_heldout_confusion_matrices.png
-    └── v7_example_voltage_waveform.png
-```
-
-The generated results directory is created automatically when the program runs. Keep the CSV, JSON, and plots with the source code when you want the repository to preserve the exact experiment outputs.
 
 ## Requirements
 
@@ -119,36 +102,6 @@ The generated results directory is created automatically when the program runs. 
 - NumPy
 - Matplotlib
 
-## Setup and Run
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/<your-username>/<your-repository>.git
-cd <your-repository>
-```
-
-### 2. (Optional) Create and activate a virtual environment
-
-Windows PowerShell:
-
-```powershell
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-```
-
-### 3. Install dependencies
-
-```bash
-python -m pip install --upgrade pip
-python -m pip install numpy matplotlib
-```
-
-### 4. Run the simulation
-
-```bash
-python voltage_fault_injection_v7.py
-```
 
 The program checks the AES-128 FIPS-197 known-answer test and then generates the dataset, metrics, and plots in:
 
