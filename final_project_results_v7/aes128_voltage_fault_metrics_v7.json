@@ -1,0 +1,321 @@
+{
+  "project": "Software-Based Voltage Fault Injection Simulation and Detection Framework for Hardware Security",
+  "version": "V7 VALIDATION CANDIDATE",
+  "aes128_fips197_known_answer_test": "PASS",
+  "known_answer_ciphertext": "69c4e0d86a7b0430d8cdb78070b4c55a",
+  "seed": 20261205,
+  "unique_waveform_configurations": 80,
+  "no_glitch_control_configurations": 8,
+  "repetitions_per_configuration": 20,
+  "base_trials": 1600,
+  "rows_across_two_scenarios": 3200,
+  "training_configurations": 56,
+  "held_out_test_configurations": 24,
+  "training_trial_count": 1120,
+  "held_out_test_trial_count": 480,
+  "normal_voltage_v": 3.3,
+  "raw_threshold_v": 2.5,
+  "calibrated_threshold_v": 2.14,
+  "sensor_noise_standard_deviation_v": 0.08,
+  "vulnerable_window_ns": [
+    515,
+    535
+  ],
+  "check_time_ns": 525,
+  "fault_model": "A fault is sampled probabilistically only when the glitch overlaps the vulnerable window and true voltage at check time is <= 2.40 V; probability scales with modeled depth and duration.",
+  "calibration": {
+    "method": "F1 maximization; tie-break fewer false positives then higher recall",
+    "training_metrics": {
+      "TP": 172,
+      "TN": 774,
+      "FP": 141,
+      "FN": 33,
+      "accuracy": 0.8446428571428571,
+      "precision": 0.549520766773163,
+      "recall": 0.8390243902439024,
+      "f1_score": 0.6640926640926642,
+      "false_positive_rate": 0.1540983606557377,
+      "false_negative_rate": 0.16097560975609757
+    }
+  },
+  "v7_hybrid_logic": "protected_checker_mismatch OR (qualified_voltage_alarm AND primary_shadow_mismatch)",
+  "protected_checker_assumption": "A third AES computation is modeled as a separately protected integrity-check domain and is not subjected to the injected fault. This is a simulation assumption; it is not evidence of physical isolation, fault independence, or low implementation overhead.",
+  "offline_oracle_note": "The direct reference-ciphertext comparison remains a separate benchmark. The V7 detector uses a modeled protected checker, which is still a clean recomputation and must not be described as a validated deployable hardware monitor.",
+  "metrics_by_scenario_and_split": {
+    "independent_shadow": {
+      "train": {
+        "raw_threshold_only": {
+          "TP": 205,
+          "TN": 602,
+          "FP": 313,
+          "FN": 0,
+          "accuracy": 0.7205357142857143,
+          "precision": 0.39575289575289574,
+          "recall": 1.0,
+          "f1_score": 0.5670816044260027,
+          "false_positive_rate": 0.34207650273224044,
+          "false_negative_rate": 0.0
+        },
+        "qualified_voltage_only": {
+          "TP": 172,
+          "TN": 774,
+          "FP": 141,
+          "FN": 33,
+          "accuracy": 0.8446428571428571,
+          "precision": 0.549520766773163,
+          "recall": 0.8390243902439024,
+          "f1_score": 0.6640926640926642,
+          "false_positive_rate": 0.1540983606557377,
+          "false_negative_rate": 0.16097560975609757
+        },
+        "redundancy_only": {
+          "TP": 205,
+          "TN": 915,
+          "FP": 0,
+          "FN": 0,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0
+        },
+        "v7_hybrid_protected_checker_or_qualified_voltage_and_redundancy": {
+          "TP": 205,
+          "TN": 915,
+          "FP": 0,
+          "FN": 0,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0
+        },
+        "offline_reference_oracle_not_deployable": {
+          "TP": 205,
+          "TN": 915,
+          "FP": 0,
+          "FN": 0,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0
+        }
+      },
+      "test": {
+        "raw_threshold_only": {
+          "TP": 39,
+          "TN": 340,
+          "FP": 101,
+          "FN": 0,
+          "accuracy": 0.7895833333333333,
+          "precision": 0.2785714285714286,
+          "recall": 1.0,
+          "f1_score": 0.4357541899441341,
+          "false_positive_rate": 0.2290249433106576,
+          "false_negative_rate": 0.0
+        },
+        "qualified_voltage_only": {
+          "TP": 38,
+          "TN": 361,
+          "FP": 80,
+          "FN": 1,
+          "accuracy": 0.83125,
+          "precision": 0.3220338983050847,
+          "recall": 0.9743589743589743,
+          "f1_score": 0.4840764331210191,
+          "false_positive_rate": 0.18140589569160998,
+          "false_negative_rate": 0.02564102564102564
+        },
+        "redundancy_only": {
+          "TP": 39,
+          "TN": 441,
+          "FP": 0,
+          "FN": 0,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0
+        },
+        "v7_hybrid_protected_checker_or_qualified_voltage_and_redundancy": {
+          "TP": 39,
+          "TN": 441,
+          "FP": 0,
+          "FN": 0,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0
+        },
+        "offline_reference_oracle_not_deployable": {
+          "TP": 39,
+          "TN": 441,
+          "FP": 0,
+          "FN": 0,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0
+        }
+      }
+    },
+    "common_mode_shadow": {
+      "train": {
+        "raw_threshold_only": {
+          "TP": 205,
+          "TN": 602,
+          "FP": 313,
+          "FN": 0,
+          "accuracy": 0.7205357142857143,
+          "precision": 0.39575289575289574,
+          "recall": 1.0,
+          "f1_score": 0.5670816044260027,
+          "false_positive_rate": 0.34207650273224044,
+          "false_negative_rate": 0.0
+        },
+        "qualified_voltage_only": {
+          "TP": 172,
+          "TN": 774,
+          "FP": 141,
+          "FN": 33,
+          "accuracy": 0.8446428571428571,
+          "precision": 0.549520766773163,
+          "recall": 0.8390243902439024,
+          "f1_score": 0.6640926640926642,
+          "false_positive_rate": 0.1540983606557377,
+          "false_negative_rate": 0.16097560975609757
+        },
+        "redundancy_only": {
+          "TP": 0,
+          "TN": 915,
+          "FP": 0,
+          "FN": 205,
+          "accuracy": 0.8169642857142857,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 1.0
+        },
+        "v7_hybrid_protected_checker_or_qualified_voltage_and_redundancy": {
+          "TP": 205,
+          "TN": 915,
+          "FP": 0,
+          "FN": 0,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0
+        },
+        "offline_reference_oracle_not_deployable": {
+          "TP": 205,
+          "TN": 915,
+          "FP": 0,
+          "FN": 0,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0
+        }
+      },
+      "test": {
+        "raw_threshold_only": {
+          "TP": 39,
+          "TN": 340,
+          "FP": 101,
+          "FN": 0,
+          "accuracy": 0.7895833333333333,
+          "precision": 0.2785714285714286,
+          "recall": 1.0,
+          "f1_score": 0.4357541899441341,
+          "false_positive_rate": 0.2290249433106576,
+          "false_negative_rate": 0.0
+        },
+        "qualified_voltage_only": {
+          "TP": 38,
+          "TN": 361,
+          "FP": 80,
+          "FN": 1,
+          "accuracy": 0.83125,
+          "precision": 0.3220338983050847,
+          "recall": 0.9743589743589743,
+          "f1_score": 0.4840764331210191,
+          "false_positive_rate": 0.18140589569160998,
+          "false_negative_rate": 0.02564102564102564
+        },
+        "redundancy_only": {
+          "TP": 0,
+          "TN": 441,
+          "FP": 0,
+          "FN": 39,
+          "accuracy": 0.91875,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 1.0
+        },
+        "v7_hybrid_protected_checker_or_qualified_voltage_and_redundancy": {
+          "TP": 39,
+          "TN": 441,
+          "FP": 0,
+          "FN": 0,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0
+        },
+        "offline_reference_oracle_not_deployable": {
+          "TP": 39,
+          "TN": 441,
+          "FP": 0,
+          "FN": 0,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0
+        }
+      }
+    }
+  },
+  "fault_round_counts": {
+    "1": 26,
+    "2": 29,
+    "3": 18,
+    "4": 23,
+    "5": 26,
+    "6": 26,
+    "7": 33,
+    "8": 19,
+    "9": 21,
+    "10": 23
+  },
+  "limitations": [
+    "Software behavioral simulation only; no physical voltage is applied to a chip.",
+    "Voltage-to-fault probability and vulnerable timing window are assumed model parameters, not measured silicon behavior.",
+    "Sensor noise is synthetic Gaussian noise and must be replaced with measured traces for hardware validation.",
+    "The shadow execution is modeled in software and is not physically isolated hardware.",
+    "Two redundant copies cannot detect a fault that affects both copies identically.",
+    "The V7 third checker is assumed to be in an independent protected fault domain; this assumption has not been validated on hardware.",
+    "The protected checker performs a clean AES recomputation in this software model; its compute, latency, power, area, and security costs are not measured.",
+    "The offline reference-ciphertext comparison remains an evaluation benchmark, not a deployable runtime detector.",
+    "No physical timing, power, silicon area, or hardware overhead has been measured."
+  ]
+}

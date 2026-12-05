@@ -1,0 +1,161 @@
+==============================================================================
+V7 VALIDATION CANDIDATE PROJECT SIMULATOR
+==============================================================================
+AES-128 FIPS-197 known-answer test : PASS
+Reference ciphertext              : 69c4e0d86a7b0430d8cdb78070b4c55a
+Waveform configurations           : 80
+No-glitch control configurations  : 8
+Repetitions per configuration     : 20
+Base trials                       : 1600
+Rows across both scenarios        : 3200
+Train/test configurations         : 56 / 24
+Calibrated threshold              : 2.14 V
+
+HELD-OUT TEST METRICS
+
+INDEPENDENT_SHADOW
+
+raw_threshold_only
+  TP                    : 39
+  TN                    : 340
+  FP                    : 101
+  FN                    : 0
+  accuracy              : 0.7896 (78.96%)
+  precision             : 0.2786 (27.86%)
+  recall                : 1.0000 (100.00%)
+  f1_score              : 0.4358 (43.58%)
+  false_positive_rate   : 0.2290 (22.90%)
+  false_negative_rate   : 0.0000 (0.00%)
+
+qualified_voltage_only
+  TP                    : 38
+  TN                    : 361
+  FP                    : 80
+  FN                    : 1
+  accuracy              : 0.8313 (83.12%)
+  precision             : 0.3220 (32.20%)
+  recall                : 0.9744 (97.44%)
+  f1_score              : 0.4841 (48.41%)
+  false_positive_rate   : 0.1814 (18.14%)
+  false_negative_rate   : 0.0256 (2.56%)
+
+redundancy_only
+  TP                    : 39
+  TN                    : 441
+  FP                    : 0
+  FN                    : 0
+  accuracy              : 1.0000 (100.00%)
+  precision             : 1.0000 (100.00%)
+  recall                : 1.0000 (100.00%)
+  f1_score              : 1.0000 (100.00%)
+  false_positive_rate   : 0.0000 (0.00%)
+  false_negative_rate   : 0.0000 (0.00%)
+
+v7_hybrid_protected_checker_or_qualified_voltage_and_redundancy
+  TP                    : 39
+  TN                    : 441
+  FP                    : 0
+  FN                    : 0
+  accuracy              : 1.0000 (100.00%)
+  precision             : 1.0000 (100.00%)
+  recall                : 1.0000 (100.00%)
+  f1_score              : 1.0000 (100.00%)
+  false_positive_rate   : 0.0000 (0.00%)
+  false_negative_rate   : 0.0000 (0.00%)
+
+offline_reference_oracle_not_deployable
+  TP                    : 39
+  TN                    : 441
+  FP                    : 0
+  FN                    : 0
+  accuracy              : 1.0000 (100.00%)
+  precision             : 1.0000 (100.00%)
+  recall                : 1.0000 (100.00%)
+  f1_score              : 1.0000 (100.00%)
+  false_positive_rate   : 0.0000 (0.00%)
+  false_negative_rate   : 0.0000 (0.00%)
+
+COMMON_MODE_SHADOW
+
+raw_threshold_only
+  TP                    : 39
+  TN                    : 340
+  FP                    : 101
+  FN                    : 0
+  accuracy              : 0.7896 (78.96%)
+  precision             : 0.2786 (27.86%)
+  recall                : 1.0000 (100.00%)
+  f1_score              : 0.4358 (43.58%)
+  false_positive_rate   : 0.2290 (22.90%)
+  false_negative_rate   : 0.0000 (0.00%)
+
+qualified_voltage_only
+  TP                    : 38
+  TN                    : 361
+  FP                    : 80
+  FN                    : 1
+  accuracy              : 0.8313 (83.12%)
+  precision             : 0.3220 (32.20%)
+  recall                : 0.9744 (97.44%)
+  f1_score              : 0.4841 (48.41%)
+  false_positive_rate   : 0.1814 (18.14%)
+  false_negative_rate   : 0.0256 (2.56%)
+
+redundancy_only
+  TP                    : 0
+  TN                    : 441
+  FP                    : 0
+  FN                    : 39
+  accuracy              : 0.9187 (91.88%)
+  precision             : 0.0000 (0.00%)
+  recall                : 0.0000 (0.00%)
+  f1_score              : 0.0000 (0.00%)
+  false_positive_rate   : 0.0000 (0.00%)
+  false_negative_rate   : 1.0000 (100.00%)
+
+v7_hybrid_protected_checker_or_qualified_voltage_and_redundancy
+  TP                    : 39
+  TN                    : 441
+  FP                    : 0
+  FN                    : 0
+  accuracy              : 1.0000 (100.00%)
+  precision             : 1.0000 (100.00%)
+  recall                : 1.0000 (100.00%)
+  f1_score              : 1.0000 (100.00%)
+  false_positive_rate   : 0.0000 (0.00%)
+  false_negative_rate   : 0.0000 (0.00%)
+
+offline_reference_oracle_not_deployable
+  TP                    : 39
+  TN                    : 441
+  FP                    : 0
+  FN                    : 0
+  accuracy              : 1.0000 (100.00%)
+  precision             : 1.0000 (100.00%)
+  recall                : 1.0000 (100.00%)
+  f1_score              : 1.0000 (100.00%)
+  false_positive_rate   : 0.0000 (0.00%)
+  false_negative_rate   : 0.0000 (0.00%)
+
+V7 hybrid logic: protected-checker mismatch OR (qualified voltage AND shadow mismatch)
+IMPORTANT: protected checker is an assumed independent software fault domain, not hardware-validated.
+Offline direct reference oracle remains a separate benchmark.
+
+Saved outputs:
+ Dataset            : final_project_results_v7/aes128_voltage_fault_dataset_v7.csv
+ Metrics            : final_project_results_v7/aes128_voltage_fault_metrics_v7.json
+ Confusion matrices : final_project_results_v7/v7_heldout_confusion_matrices.png
+ Example waveform   : final_project_results_v7/v7_example_voltage_waveform.png
+==============================================================================
+
+STDERR:
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.
