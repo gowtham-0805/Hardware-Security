@@ -1,17 +1,5 @@
-"""V7 VALIDATION CANDIDATE - Software-Based Voltage Fault Injection Simulation and Detection.
-
-Software behavioral model only: this program does not apply voltage to hardware.
+"""Software behavioral model only: this program does not apply voltage to hardware.
 The voltage-to-fault probability and vulnerable window are explicit assumptions.
-
-V6 improvements over V5:
-- multiple randomized AES-128 plaintext/key pairs;
-- repeated trials with independent synthetic sensor noise;
-- no-glitch/noise-only control cases;
-- configuration-level train/test split (no waveform configuration leakage);
-- threshold calibration uses training configurations only;
-- reports practical detector results separately from an offline AES-reference oracle;
-- evaluates independent-shadow and common-mode-shadow fault scenarios;
-- exports a row-level CSV, JSON metrics, confusion matrices and example waveform.
 
 Dependencies: numpy, matplotlib
 Run: python voltage_fault_injection_v6.py
